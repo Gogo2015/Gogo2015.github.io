@@ -39,7 +39,7 @@ BIO = [
 
 EXPERIENCE = [
     ("Aug 2026 to present", "Research Assistant, PAIR Lab, Georgia Tech",
-     "Sim-to-real robot learning on real hardware."),
+     "Sim-to-real robot learning. Building the Robocurve benchmark."),
     ("Aug 2026 to present", "Graduate Teaching Assistant, Georgia Tech",
      "CS 6601, Artificial Intelligence."),
     ("May to Aug 2026", "Software Engineer Intern, IBM",
@@ -54,6 +54,15 @@ EXPERIENCE = [
 EDUCATION = [
     ("2025 to 2027", "MS in Computer Science, Georgia Tech", "AI specialization."),
     ("2022 to 2025", "BS in Aerospace Engineering, UT Austin", "Engineering Honors Program."),
+]
+
+# Ongoing work. Shown above Projects, with no project page or links.
+CURRENT = [
+    ("Robocurve",
+     "Open-source robot manipulation benchmark from the PAIR Lab. I lead the "
+     "simulation side: Isaac environments, task definitions, and initial states."),
+    ("Sim-to-real paper",
+     "Second author on a 3D sim-to-real paper under review at CVPR 2027."),
 ]
 
 # Ordered as shown on the homepage. `meta` rows render under the page title.
@@ -241,10 +250,18 @@ def project_row(p):
 </div>"""
 
 
+def current_row(title, desc):
+    return f"""<div class="project">
+  <h3>{title}</h3>
+  <p class="detail">{desc}</p>
+</div>"""
+
+
 def build_home():
     photo = '<img class="photo" src="assets/photo.jpg" alt="Gaurav Mitra">' if PHOTO.exists() else ""
     bio = "\n".join(f"<p>{x}</p>" for x in BIO)
     projects = "\n".join(project_row(p) for p in PROJECTS)
+    current = "\n".join(current_row(t, d) for t, d in CURRENT)
 
     body = f"""<div class="home">
 <aside class="side">
@@ -262,6 +279,8 @@ def build_home():
 {bio}
 <h2>Experience</h2>
 {timeline(EXPERIENCE)}
+<h2>Current work</h2>
+{current}
 <h2>Projects</h2>
 {projects}
 <h2>Education</h2>
